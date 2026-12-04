@@ -1,0 +1,88 @@
+name: CI/CD Pipeline - XYZ Event Management System
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  backend-build-and-test:
+    name: Backend (.NET 8) Build & Test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Restore NuGet dependencies
+        run: dotnet restore EventManagementSystem.sln
+
+      - name: Build solution (Release)
+        run: dotnet build EventManagementSystem.sln --configuration Release --no-restore
+
+      - name: Run xUnit tests
+        run: dotnet test tests/EventManagement.Tests/EventManagement.Tests.csproj --configuration Release --no-build --verbosity normal
+
+      - name: Publish API artifact
+        run: dotnet publish src/backend/EventManagement.API/EventManagement.API.csproj --configuration Release --output ./publish-api --no-build
+
+      - name: Upload API artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xyz-events-api
+          path: ./publish-api
+
+  frontend-build:
+    name: Frontend (React + Vite) Build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/frontend
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: src/frontend/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Upload frontend artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: xyz-events-frontend
+          path: src/frontend/dist
+
+  deploy-azure:
+    name: Deploy to Azure App Service
+    needs: [ backend-build-and-test, frontend-build ]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Download API artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: xyz-events-api
+          path: ./publish-api
+
+      - name: Deploy API to Azure Web App
+        if: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE != '' }}
+        uses: azure/webapps-deploy@v3
+        with:
+          app-name: ${{ vars.AZURE_WEBAPP_NAME }}
+          publish-profile: ${{ secrets.AZURE_WEBAPP_PUBLISH_PROFILE }}
+          package: ./publish-api

@@ -1,0 +1,326 @@
+// Explicit UI preview seed data used only when the user enables Offline Preview Mode
+// (e.g. before installing .NET 8 SDK locally to run the ASP.NET Core Web API).
+
+const now = Date.now();
+const day = 86400000;
+
+export const DEMO_USERS = [
+  {
+    id: 'u-admin',
+    fullName: 'Karan Sharma',
+    email: 'admin@xyzevents.com',
+    organization: 'XYZ Events Pvt. Ltd.',
+    jobTitle: 'Platform Administrator',
+    phoneNumber: '+91 98765 00001',
+    city: 'Bengaluru',
+    bio: 'Managing enterprise events and governance.',
+    isBlocked: false,
+    roles: ['SuperAdmin'],
+    createdAt: new Date(now - 30 * day).toISOString()
+  },
+  {
+    id: 'u-org',
+    fullName: 'Priya Nair',
+    email: 'organiser@xyzevents.com',
+    organization: 'XYZ Events Pvt. Ltd.',
+    jobTitle: 'Lead Event Organiser',
+    phoneNumber: '+91 98765 00002',
+    city: 'Mumbai',
+    bio: 'Curating technical summits and developer workshops.',
+    isBlocked: false,
+    roles: ['EventOrganiser'],
+    createdAt: new Date(now - 25 * day).toISOString()
+  },
+  {
+    id: 'u-part1',
+    fullName: 'Aarav Verma',
+    email: 'participant@xyzevents.com',
+    organization: 'Wipro Technologies',
+    jobTitle: 'Full Stack Engineer',
+    phoneNumber: '+91 98765 00003',
+    city: 'Hyderabad',
+    bio: '.NET & React enthusiast.',
+    isBlocked: false,
+    roles: ['Participant'],
+    createdAt: new Date(now - 20 * day).toISOString()
+  },
+  {
+    id: 'u-part2',
+    fullName: 'Sneha Kulkarni',
+    email: 'sneha@xyzevents.com',
+    organization: 'XYZ Partner Labs',
+    jobTitle: 'Cloud Architect',
+    phoneNumber: '+91 98765 00004',
+    city: 'Pune',
+    bio: 'Azure & Kubernetes practitioner.',
+    isBlocked: false,
+    roles: ['Participant'],
+    createdAt: new Date(now - 14 * day).toISOString()
+  }
+];
+
+export const DEMO_CATEGORIES = [
+  { id: 1, name: 'Tech Conference', description: 'Industry keynotes & summits', colorHex: '#5B4FE9', eventCount: 1 },
+  { id: 2, name: 'Workshop', description: 'Hands-on technical labs', colorHex: '#0EA5E9', eventCount: 2 },
+  { id: 3, name: 'Hackathon', description: 'Innovation coding sprints', colorHex: '#F97316', eventCount: 1 },
+  { id: 4, name: 'Webinar', description: 'Virtual expert sessions', colorHex: '#10B981', eventCount: 1 },
+  { id: 5, name: 'Cultural & Networking', description: 'Mixers & annual fests', colorHex: '#EC4899', eventCount: 1 }
+];
+
+export const DEMO_EVENTS = [
+  {
+    id: 1,
+    title: 'Global Tech Summit 2026',
+    description:
+      'Join industry leaders and innovators for a three-day exploration of the future of .NET, Cloud-Native AI, and sustainable enterprise computing.',
+    categoryId: 1,
+    categoryName: 'Tech Conference',
+    categoryColor: '#5B4FE9',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'Hybrid',
+    venue: 'XYZ Convention Center, Hall A',
+    city: 'Bengaluru',
+    meetingUrl: 'https://meet.xyzevents.com/global-tech-summit',
+    startDateTime: new Date(now + 12 * day).toISOString(),
+    endDateTime: new Date(now + 14 * day).toISOString(),
+    capacity: 150,
+    confirmedCount: 2,
+    waitlistedCount: 0,
+    availableSeats: 148,
+    checkedInCount: 1,
+    price: 1499,
+    themeColor: '#5B4FE9',
+    isFeatured: true,
+    status: 'Published',
+    createdAt: new Date(now - 10 * day).toISOString()
+  },
+  {
+    id: 2,
+    title: 'ASP.NET Core & Azure Microservices Bootcamp',
+    description:
+      'Deep-dive hands-on workshop covering Clean Architecture, EF Core, GitHub Actions CI/CD, and Azure Container Apps.',
+    categoryId: 2,
+    categoryName: 'Workshop',
+    categoryColor: '#0EA5E9',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'InPerson',
+    venue: 'XYZ Innovation Hub, Tower B',
+    city: 'Hyderabad',
+    meetingUrl: '',
+    startDateTime: new Date(now + 5 * day).toISOString(),
+    endDateTime: new Date(now + 5 * day + 21600000).toISOString(),
+    capacity: 40,
+    confirmedCount: 0,
+    waitlistedCount: 0,
+    availableSeats: 40,
+    checkedInCount: 0,
+    price: 0,
+    themeColor: '#0EA5E9',
+    isFeatured: false,
+    status: 'Published',
+    createdAt: new Date(now - 8 * day).toISOString()
+  },
+  {
+    id: 3,
+    title: 'XYZ AI & Cloud Hackathon 2026',
+    description:
+      'Build next-generation enterprise automation tools in 36 hours. Mentorship from senior architects and exciting prizes.',
+    categoryId: 3,
+    categoryName: 'Hackathon',
+    categoryColor: '#F97316',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'InPerson',
+    venue: 'Tech Park Auditorium',
+    city: 'Pune',
+    meetingUrl: '',
+    startDateTime: new Date(now + 19 * day).toISOString(),
+    endDateTime: new Date(now + 21 * day).toISOString(),
+    capacity: 80,
+    confirmedCount: 0,
+    waitlistedCount: 0,
+    availableSeats: 80,
+    checkedInCount: 0,
+    price: 0,
+    themeColor: '#F97316',
+    isFeatured: false,
+    status: 'Published',
+    createdAt: new Date(now - 7 * day).toISOString()
+  },
+  {
+    id: 4,
+    title: 'Zero-Trust Security & JWT Best Practices',
+    description:
+      'Interactive virtual masterclass on securing ASP.NET Identity APIs, role-based access, and Azure Key Vault.',
+    categoryId: 4,
+    categoryName: 'Webinar',
+    categoryColor: '#10B981',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'Virtual',
+    venue: 'Online Stream',
+    city: 'Remote',
+    meetingUrl: 'https://meet.xyzevents.com/zero-trust-jwt',
+    startDateTime: new Date(now + 2 * day).toISOString(),
+    endDateTime: new Date(now + 2 * day + 7200000).toISOString(),
+    capacity: 2,
+    confirmedCount: 2,
+    waitlistedCount: 0,
+    availableSeats: 0,
+    checkedInCount: 0,
+    price: 0,
+    themeColor: '#10B981',
+    isFeatured: false,
+    status: 'Published',
+    createdAt: new Date(now - 5 * day).toISOString()
+  },
+  {
+    id: 5,
+    title: 'Annual Engineering Excellence Mixer',
+    description:
+      'Celebrate milestones with keynote fireside chats, lightning talks, and evening cultural performances.',
+    categoryId: 5,
+    categoryName: 'Cultural & Networking',
+    categoryColor: '#EC4899',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'InPerson',
+    venue: 'Grand Meridian Ballroom',
+    city: 'Mumbai',
+    meetingUrl: '',
+    startDateTime: new Date(now + 28 * day).toISOString(),
+    endDateTime: new Date(now + 28 * day + 18000000).toISOString(),
+    capacity: 120,
+    confirmedCount: 0,
+    waitlistedCount: 0,
+    availableSeats: 120,
+    checkedInCount: 0,
+    price: 499,
+    themeColor: '#EC4899',
+    isFeatured: false,
+    status: 'Published',
+    createdAt: new Date(now - 3 * day).toISOString()
+  },
+  {
+    id: 6,
+    title: 'React 19 Enterprise UI Architecture',
+    description: 'Draft curriculum for upcoming Q2 frontend modernization seminar.',
+    categoryId: 2,
+    categoryName: 'Workshop',
+    categoryColor: '#5B4FE9',
+    organiserId: 'u-org',
+    organiserName: 'Priya Nair',
+    mode: 'Virtual',
+    venue: 'Online Stream',
+    city: 'Remote',
+    meetingUrl: '',
+    startDateTime: new Date(now + 35 * day).toISOString(),
+    endDateTime: new Date(now + 35 * day + 10800000).toISOString(),
+    capacity: 60,
+    confirmedCount: 0,
+    waitlistedCount: 0,
+    availableSeats: 60,
+    checkedInCount: 0,
+    price: 299,
+    themeColor: '#5B4FE9',
+    isFeatured: false,
+    status: 'Draft',
+    createdAt: new Date(now - 2 * day).toISOString()
+  }
+];
+
+export const DEMO_BOOKINGS = [
+  {
+    id: 1,
+    eventId: 1,
+    eventTitle: 'Global Tech Summit 2026',
+    eventVenue: 'XYZ Convention Center, Hall A',
+    eventCity: 'Bengaluru',
+    eventMode: 'Hybrid',
+    eventStartDateTime: new Date(now + 12 * day).toISOString(),
+    eventEndDateTime: new Date(now + 14 * day).toISOString(),
+    eventPrice: 1499,
+    participantId: 'u-part1',
+    participantName: 'Aarav Verma',
+    participantEmail: 'participant@xyzevents.com',
+    bookingCode: 'XYZ-2026-SUM001',
+    status: 'Confirmed',
+    waitlistPosition: null,
+    checkedIn: true,
+    checkedInAt: new Date(now - 3600000).toISOString(),
+    bookedAt: new Date(now - 2 * day).toISOString(),
+    cancelledAt: null
+  },
+  {
+    id: 2,
+    eventId: 1,
+    eventTitle: 'Global Tech Summit 2026',
+    eventVenue: 'XYZ Convention Center, Hall A',
+    eventCity: 'Bengaluru',
+    eventMode: 'Hybrid',
+    eventStartDateTime: new Date(now + 12 * day).toISOString(),
+    eventEndDateTime: new Date(now + 14 * day).toISOString(),
+    eventPrice: 1499,
+    participantId: 'u-part2',
+    participantName: 'Sneha Kulkarni',
+    participantEmail: 'sneha@xyzevents.com',
+    bookingCode: 'XYZ-2026-SUM002',
+    status: 'Confirmed',
+    waitlistPosition: null,
+    checkedIn: false,
+    checkedInAt: null,
+    bookedAt: new Date(now - day).toISOString(),
+    cancelledAt: null
+  },
+  {
+    id: 3,
+    eventId: 4,
+    eventTitle: 'Zero-Trust Security & JWT Best Practices',
+    eventVenue: 'Online Stream',
+    eventCity: 'Remote',
+    eventMode: 'Virtual',
+    eventStartDateTime: new Date(now + 2 * day).toISOString(),
+    eventEndDateTime: new Date(now + 2 * day + 7200000).toISOString(),
+    eventPrice: 0,
+    participantId: 'u-part1',
+    participantName: 'Aarav Verma',
+    participantEmail: 'participant@xyzevents.com',
+    bookingCode: 'XYZ-2026-WEB001',
+    status: 'Confirmed',
+    waitlistPosition: null,
+    checkedIn: false,
+    checkedInAt: null,
+    bookedAt: new Date(now - day).toISOString(),
+    cancelledAt: null
+  }
+];
+
+export const DEMO_NOTIFICATIONS = [
+  {
+    id: 1,
+    eventId: 1,
+    type: 'BookingConfirmation',
+    title: 'Booking Confirmed: Global Tech Summit 2026',
+    message: 'Your pass XYZ-2026-SUM001 is confirmed for Global Tech Summit 2026 in Bengaluru.',
+    isRead: false,
+    createdAt: new Date(now - 2 * day).toISOString()
+  },
+  {
+    id: 2,
+    eventId: 4,
+    type: 'EventReminder',
+    title: 'Upcoming Reminder: Zero-Trust Security & JWT Best Practices',
+    message: 'Starts in 2 days. Join link will be active 15 minutes before kickoff.',
+    isRead: false,
+    createdAt: new Date(now - 3600000 * 6).toISOString()
+  }
+];
+
+export const DEMO_SETTINGS = [
+  { id: 1, key: 'PlatformName', value: 'XYZ Events Platform', description: 'Display title across header and emails', updatedAt: new Date().toISOString() },
+  { id: 2, key: 'AutoPromoteWaitlist', value: 'true', description: 'Automatically promote next waitlisted participant on cancellation', updatedAt: new Date().toISOString() },
+  { id: 3, key: 'ReminderLeadHours', value: '72', description: 'Hours before event start to trigger participant reminders', updatedAt: new Date().toISOString() },
+  { id: 4, key: 'AllowPublicOrganiserRegistration', value: 'true', description: 'Allow users to register directly as Event Organiser', updatedAt: new Date().toISOString() }
+];
